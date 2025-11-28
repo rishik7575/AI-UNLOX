@@ -43,7 +43,7 @@ export default function Dashboard() {
             <p className="text-gray-500 text-lg">Stay consistent to reach your goals.</p>
           </div>
           
-          <div className="glass-panel p-1.5 rounded-2xl flex shadow-sm bg-white/60">
+          <div className="bg-white p-1.5 rounded-2xl flex shadow-sm border border-gray-100">
             <button
               onClick={() => setGoal("weight-loss")}
               className={`px-6 py-3 rounded-xl text-sm font-bold uppercase tracking-wide transition-all duration-300 ${
@@ -95,7 +95,7 @@ export default function Dashboard() {
             className="grid grid-cols-1 lg:grid-cols-2 gap-8"
           >
             {/* Exercise Card */}
-            <div className="glass-panel rounded-3xl overflow-hidden border border-white/60 hover:shadow-2xl transition-all duration-300 group">
+            <div className="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-xl hover:shadow-2xl transition-all duration-300 group">
               <div className="relative h-72 overflow-hidden">
                 <img 
                   src={currentPlan.exercise.image} 
@@ -142,7 +142,7 @@ export default function Dashboard() {
             </div>
 
             {/* Diet Card */}
-            <div className="glass-panel rounded-3xl overflow-hidden border border-white/60 hover:shadow-2xl transition-all duration-300 group">
+            <div className="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-xl hover:shadow-2xl transition-all duration-300 group">
               <div className="relative h-72 overflow-hidden">
                 <img 
                   src={currentPlan.diet.image} 
