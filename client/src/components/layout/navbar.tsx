@@ -10,8 +10,8 @@ export function Navbar() {
 
   const navItems = [
     { label: "Home", href: "/", icon: Home },
-    { label: "Dashboard", href: "/dashboard", icon: Activity },
-    { label: "Meal Plans", href: "/dashboard", icon: Utensils },
+    { label: "Coach Hub", href: "/dashboard", icon: Activity },
+    { label: "Meal Studio", href: "/dashboard", icon: Utensils },
     { label: "Profile", href: "/profile", icon: User },
   ];
 
@@ -20,10 +20,10 @@ export function Navbar() {
       <div className="container flex h-16 items-center justify-between px-6">
         <div className="flex items-center gap-2">
           <div className="size-9 rounded-xl gradient-primary flex items-center justify-center shadow-lg">
-            <Activity className="size-5 text-white" />
+            <Activity className="size-5 text-slate-900" />
           </div>
           <span className="text-2xl font-bold font-heading text-gradient-primary tracking-tight">
-            AI Gym
+            AI Gym Studio
           </span>
         </div>
 
@@ -32,30 +32,27 @@ export function Navbar() {
           {navItems.map((item) => (
             <Link key={item.href} href={item.href}>
               <a
-                className={`text-sm font-medium transition-all hover:text-[#6C63FF] relative group ${
+                className={`text-sm font-medium transition-all hover:text-cyan-300 relative group ${
                   location === item.href
-                    ? "text-[#6C63FF] font-bold"
-                    : "text-gray-600"
+                    ? "text-cyan-300 font-semibold"
+                    : "text-slate-300"
                 }`}
               >
                 {item.label}
-                <span className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-[#6C63FF] transition-all group-hover:w-full ${location === item.href ? "w-full" : ""}`}></span>
+                <span className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all group-hover:w-full ${location === item.href ? "w-full" : ""}`}></span>
               </a>
             </Link>
           ))}
-          <Button size="sm" className="ml-4 gradient-primary rounded-full px-6 shadow-lg hover:shadow-xl transition-all">
-            Get Started
-          </Button>
         </div>
 
         {/* Mobile Nav */}
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild className="md:hidden">
             <Button variant="ghost" size="icon">
-              <Menu className="size-6 text-[#6C63FF]" />
+              <Menu className="size-6 text-cyan-300" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="glass-panel border-l border-white/40">
+          <SheetContent side="right" className="glass-panel border-l border-white/10">
             <div className="flex flex-col gap-6 mt-10">
               {navItems.map((item) => (
                 <Link key={item.href} href={item.href}>
@@ -63,8 +60,8 @@ export function Navbar() {
                     onClick={() => setIsOpen(false)}
                     className={`flex items-center gap-4 text-lg font-medium p-3 rounded-xl transition-colors ${
                       location === item.href
-                        ? "bg-[#6C63FF]/10 text-[#6C63FF]"
-                        : "text-gray-600 hover:bg-white/40"
+                        ? "bg-cyan-500/15 text-cyan-200"
+                        : "text-slate-200 hover:bg-white/5"
                     }`}
                   >
                     <item.icon className="size-6" />

@@ -1,169 +1,138 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-  
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-  
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-  
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-  
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-  
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-  
-  --color-chart-1: hsl(var(--chart-1));
-  --color-chart-2: hsl(var(--chart-2));
-  --color-chart-3: hsl(var(--chart-3));
-  --color-chart-4: hsl(var(--chart-4));
-  --color-chart-5: hsl(var(--chart-5));
-  
-  --color-sidebar: hsl(var(--sidebar));
-  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
-  --color-sidebar-primary: hsl(var(--sidebar-primary));
-  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
-  --color-sidebar-accent: hsl(var(--sidebar-accent));
-  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
-  --color-sidebar-border: hsl(var(--sidebar-border));
-  --color-sidebar-ring: hsl(var(--sidebar-ring));
-
-  --font-sans: 'Roboto', sans-serif;
-  --font-heading: 'Poppins', sans-serif;
-  
-  --radius: 1rem;
-}
-
-/* Energetic & Premium Theme */
+/* Luminous AI Fitness Theme */
 :root {
-  /* 
-     Main Background Gradient: #FFDEE9 (340, 100%, 94%) -> #B5FFFC (178, 100%, 85%)
-     We'll handle the main gradient in body class, but set a base background color 
-  */
-  --background: 0 0% 100%; /* Fallback white */
-  --foreground: 0 0% 20%; /* #333333 */
+  /* Typography & radius */
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --font-heading: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+
+  /* Bright studio palette */
+  --background: 210 60% 98%; /* #f4faff */
+  --foreground: 222 28% 18%; /* dark slate */
 
   --card: 0 0% 100%;
-  --card-foreground: 0 0% 20%;
+  --card-foreground: 222 28% 18%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 20%;
+  --popover-foreground: 222 28% 18%;
 
-  /* Primary: #6C63FF (Purple) as base, but we use gradients often */
-  --primary: 244 100% 69%;
+  /* Primary: sky blue */
+  --primary: 200 90% 52%;
   --primary-foreground: 0 0% 100%;
 
-  /* Secondary: #FF6F61 (Coral) */
-  --secondary: 6 100% 69%;
+  /* Secondary: violet */
+  --secondary: 265 80% 65%;
   --secondary-foreground: 0 0% 100%;
 
-  --muted: 240 20% 96%;
-  --muted-foreground: 240 4% 46%;
+  --muted: 214 32% 94%;
+  --muted-foreground: 222 17% 45%;
 
-  --accent: 178 100% 85%; /* Cyan from gradient */
-  --accent-foreground: 240 5.9% 10%;
+  --accent: 150 59% 53%; /* wellness green */
+  --accent-foreground: 0 0% 100%;
 
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 0 0% 98%;
+  --destructive: 2 84% 63%;
+  --destructive-foreground: 0 0% 100%;
 
-  --border: 240 5.9% 90%;
-  --input: 240 5.9% 90%;
-  --ring: 244 100% 69%;
+  --border: 214 32% 88%;
+  --input: 214 32% 88%;
+  --ring: 200 90% 52%;
 
   --radius: 1rem;
 
   /* Chart Colors */
-  --chart-1: 244 100% 69%; /* Purple */
-  --chart-2: 6 100% 69%;   /* Coral */
-  --chart-3: 28 100% 63%;  /* Orange (Weight Loss) */
-  --chart-4: 145 63% 49%;  /* Green (Weight Gain) */
-  --chart-5: 190 100% 50%; /* Cyan */
+  --chart-1: 190 100% 50%; /* Cyan */
+  --chart-2: 267 83% 63%; /* Purple */
+  --chart-3: 28 100% 63%; /* Orange */
+  --chart-4: 145 63% 49%; /* Green */
+  --chart-5: 340 82% 52%; /* Pink-red */
 
-  --sidebar: 0 0% 98%;
-  --sidebar-foreground: 240 5.3% 26.1%;
-  --sidebar-primary: 240 5.9% 10%;
-  --sidebar-primary-foreground: 0 0% 98%;
-  --sidebar-accent: 240 4.8% 95.9%;
-  --sidebar-accent-foreground: 240 5.9% 10%;
-  --sidebar-border: 220 13% 91%;
-  --sidebar-ring: 217.2 91.2% 59.8%;
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 222 28% 18%;
+  --sidebar-primary: 200 90% 52%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 214 32% 94%;
+  --sidebar-accent-foreground: 222 28% 18%;
+  --sidebar-border: 214 32% 88%;
+  --sidebar-ring: 200 90% 52%;
 }
 
-.dark {
-  /* Dark mode version if needed, though design doc specifies light/gradient */
-  --background: 240 10% 3.9%;
-  --foreground: 0 0% 98%;
-  --card: 240 10% 3.9%;
-  --card-foreground: 0 0% 98%;
-  --popover: 240 10% 3.9%;
-  --popover-foreground: 0 0% 98%;
-  --primary: 244 100% 69%;
-  --primary-foreground: 0 0% 98%;
-  --secondary: 6 100% 69%;
-  --secondary-foreground: 0 0% 98%;
-  --muted: 240 3.7% 15.9%;
-  --muted-foreground: 240 5% 64.9%;
-  --accent: 240 3.7% 15.9%;
-  --accent-foreground: 0 0% 98%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 240 3.7% 15.9%;
-  --input: 240 3.7% 15.9%;
-  --ring: 240 4.9% 83.9%;
+* {
+  border-color: hsl(var(--border));
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply font-sans antialiased text-foreground;
-    /* Main Background Gradient: #FFDEE9 → #B5FFFC */
-    background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
-    min-height: 100vh;
-  }
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-bold tracking-tight;
-  }
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+  /* airy diagonal gradient */
+  background:
+    radial-gradient(circle at top left, rgba(59, 130, 246, 0.25), transparent 50%),
+    radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.18), transparent 45%),
+    linear-gradient(135deg, #fefefe 0%, #f2f8ff 40%, #f0fdf4 100%);
+  min-height: 100vh;
 }
 
-/* Custom Utilities for the new theme */
-@utility glass-panel {
-  @apply bg-white/50 backdrop-blur-md border border-white/40 shadow-xl;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
-@utility gradient-primary {
-  @apply bg-gradient-to-r from-[#6C63FF] to-[#FF6F61] text-white border-none hover:opacity-90 transition-opacity;
+/* Custom Utility Classes */
+.glass-panel {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 118, 255, 0.08);
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.08);
 }
 
-@utility text-gradient-primary {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#6C63FF] to-[#FF6F61];
+.gradient-primary {
+  background-image: linear-gradient(
+    to right,
+    #0ea5e9,
+    #14b8a6,
+    #6366f1
+  );
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 15px 35px rgba(13, 148, 136, 0.35);
+  transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
-@utility card-hover {
-  @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl;
+.gradient-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(14, 165, 233, 0.35);
+}
+
+.text-gradient-primary {
+  background-image: linear-gradient(
+    to right,
+    #0ea5e9,
+    #14b8a6,
+    #a855f7
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card-hover {
+  transition: transform 250ms ease, box-shadow 250ms ease;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  background-color: #ffffff;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.15);
 }
